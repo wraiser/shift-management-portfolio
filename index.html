@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="多職種・時間帯別の人員不足を確認できる店舗向けシフト管理ツールの制作事例です。">
+  <meta name="description" content="クラウドソーシングで納品した、多職種・時間帯別の人員不足を確認できる店舗向けシフト管理ツールの制作事例です。要件整理・設計・実装・テストの担当範囲と操作デモを掲載しています。">
+  <meta property="og:title" content="店舗向けシフト管理ツール | 制作事例">
+  <meta property="og:description" content="クラウドソーシング納品実績。要件整理から実装・テストまで担当したシフト管理ツールの制作事例です。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/case-study-preview.png">
   <title>店舗向けシフト管理ツール | 制作事例</title>
   <style>
     :root {
@@ -72,6 +76,13 @@
     .btn.primary { color: white; background: var(--blue); border-color: var(--blue); }
     .fact-row { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 36px; color: #40516a; font-size: .82rem; font-weight: 700; }
     .fact-row span::before { content: "✓"; margin-right: 7px; color: var(--green); font-weight: 900; }
+    .project-facts {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; overflow: hidden; margin-top: 54px;
+      border: 1px solid var(--line); border-radius: 18px; background: var(--line); box-shadow: 0 18px 44px rgba(20, 48, 88, .08);
+    }
+    .project-fact { min-height: 112px; padding: 22px; background: rgba(255,255,255,.92); }
+    .project-fact dt { color: var(--muted); font-size: .7rem; font-weight: 900; letter-spacing: .1em; }
+    .project-fact dd { margin: 7px 0 0; font-size: .9rem; font-weight: 800; line-height: 1.55; }
     .hero-card {
       position: relative; min-height: 445px; padding: 28px; border: 1px solid rgba(255,255,255,.9); border-radius: 30px;
       color: white; background: linear-gradient(150deg, #152b4b 0%, #0a438e 60%, #1769e0 100%); box-shadow: var(--shadow);
@@ -116,6 +127,11 @@
     .feature-icon { font-size: 1.35rem; }
     .feature h3 { margin: 14px 0 8px; font-size: 1rem; }
     .feature p { margin: 0; color: var(--muted); font-size: .86rem; }
+    .assurance-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .assurance-card { padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: white; }
+    .assurance-no { color: var(--blue); font-size: .7rem; font-weight: 900; letter-spacing: .12em; }
+    .assurance-card h3 { margin: 13px 0 8px; font-size: 1rem; }
+    .assurance-card p { margin: 0; color: var(--muted); font-size: .84rem; }
     .demo { background: var(--ink); color: white; }
     .demo .section-head p { color: #b6c5d8; }
     .demo-shell { overflow: hidden; border: 1px solid rgba(255,255,255,.16); border-radius: 24px; background: #0a1423; box-shadow: 0 30px 90px rgba(0,0,0,.34); }
@@ -130,6 +146,11 @@
     .demo-note { color: #aebed1; font-size: .8rem; }
     .stack { display: flex; flex-wrap: wrap; gap: 10px; }
     .stack span { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: white; color: #42536c; font-size: .76rem; font-weight: 800; }
+    .fit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
+    .fit-card { padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: white; }
+    .fit-card h3 { margin: 0 0 8px; font-size: 1rem; }
+    .fit-card p { margin: 0; color: var(--muted); font-size: .86rem; }
+    .fit-note { margin: 24px 0 0; padding: 18px 20px; border-left: 4px solid var(--green); color: #40516a; background: #f0faf6; font-size: .86rem; }
     .closing { padding: 72px 0; background: linear-gradient(135deg, #eaf3ff, #fff8ed); }
     .closing-inner { display: flex; align-items: center; justify-content: space-between; gap: 35px; }
     .closing h2 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.5rem); letter-spacing: -.03em; }
@@ -140,7 +161,7 @@
       .hero { padding-top: 64px; }
       .hero-grid { grid-template-columns: 1fr; gap: 45px; }
       .hero-card { max-width: 620px; width: 100%; min-height: auto; }
-      .story-grid, .feature-grid { grid-template-columns: 1fr 1fr; }
+      .project-facts, .story-grid, .feature-grid, .assurance-grid { grid-template-columns: 1fr 1fr; }
       .demo-frame { height: 650px; }
     }
     @media (max-width: 650px) {
@@ -154,7 +175,8 @@
       .hero-card::before { inset: 13px; }
       .mini-card { min-height: 104px; padding: 15px; }
       section { padding: 70px 0; }
-      .story-grid, .scope-grid, .feature-grid { grid-template-columns: 1fr; }
+      .project-facts, .story-grid, .scope-grid, .feature-grid, .assurance-grid, .fit-grid { grid-template-columns: 1fr; }
+      .project-fact { min-height: auto; }
       .story-card, .scope-card { padding: 24px; }
       .demo-frame { height: 610px; }
       .demo-actions, .closing-inner, .footer-inner { align-items: flex-start; flex-direction: column; }
@@ -167,8 +189,8 @@
     <div class="wrap nav">
       <a class="brand" href="#top"><span class="brand-mark">S</span><span>Shift Works</span></a>
       <nav class="nav-links" aria-label="ページ内ナビゲーション">
-        <a href="#story">背景と工夫</a>
-        <a href="#features">主な機能</a>
+        <a href="#overview">案件概要</a>
+        <a href="#quality">品質設計</a>
         <a class="nav-cta" href="#demo">操作デモを見る</a>
       </nav>
     </div>
@@ -178,15 +200,15 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow">CLIENT WORK / PORTFOLIO EDITION</p>
+          <p class="eyebrow">クラウドソーシング納品実績 / PORTFOLIO EDITION</p>
           <h1>シフトの過不足を、<span>時間帯まで見える化。</span></h1>
-          <p class="lead">アルバイトスタッフの月間シフトを管理し、職種ごとの配置状況と人員不足を確認しやすくするために制作した、店舗向けのシフト管理ツールです。</p>
+          <p class="lead">アルバイトスタッフの月間シフトを管理し、職種ごとの配置状況と人員不足を確認しやすくするために制作した、店舗向けのシフト管理ツールです。要件整理・画面設計・実装・テストまで一貫して担当しました。</p>
           <div class="hero-actions">
             <a class="btn primary" href="#demo">実際に操作する <span aria-hidden="true">→</span></a>
-            <a class="btn" href="#story">制作内容を確認する</a>
+            <a class="btn" href="#overview">担当範囲を確認する</a>
           </div>
           <div class="fact-row" aria-label="アプリの基本情報">
-            <span>単一HTMLで動作</span><span>オフライン対応</span><span>最大40名</span><span>24時間帯を分析</span>
+            <span>納品済み</span><span>単一HTMLで動作</span><span>最大40名</span><span>24時間帯を分析</span>
           </div>
         </div>
         <div class="hero-card" aria-label="アプリの機能イメージ">
@@ -200,6 +222,12 @@
           <div class="alert-card"><span class="alert-icon">!</span><div><strong>不足時間帯を一覧で確認</strong><span>必要人数との差分を職種別に表示します</span></div></div>
         </div>
       </div>
+      <dl class="wrap project-facts" id="overview" aria-label="案件概要">
+        <div class="project-fact"><dt>実績区分</dt><dd>クラウドソーシング<br>納品案件</dd></div>
+        <div class="project-fact"><dt>担当範囲</dt><dd>要件整理・画面設計<br>実装・テスト</dd></div>
+        <div class="project-fact"><dt>制作時期</dt><dd>2026年5月</dd></div>
+        <div class="project-fact"><dt>公開範囲</dt><dd>架空データを使った<br>ポートフォリオ版</dd></div>
+      </dl>
     </section>
 
     <section id="story">
@@ -256,6 +284,22 @@
       </div>
     </section>
 
+    <section class="section-soft" id="quality">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">DELIVERY QUALITY</p>
+          <h2>動くだけでなく、運用時に困りにくい形へ。</h2>
+          <p>入力ミスやデータ移行、夜勤シフトなど、実際の利用で起こりやすい場面を想定して実装しています。</p>
+        </div>
+        <div class="assurance-grid">
+          <article class="assurance-card"><span class="assurance-no">01 / DATA SAFETY</span><h3>削除・上書き前に確認</h3><p>従業員削除、シフト一括削除、データ復元など、影響の大きい操作では確認画面を表示します。</p></article>
+          <article class="assurance-card"><span class="assurance-no">02 / NIGHT SHIFT</span><h3>日付をまたぐ勤務に対応</h3><p>退勤が翌日になるシフトを判定し、翌日の配置人数と勤務時間へ反映します。</p></article>
+          <article class="assurance-card"><span class="assurance-no">03 / PORTABILITY</span><h3>CSVとバックアップ</h3><p>用途別のCSV出力に加え、JSON形式で全データを書き出し・復元できます。</p></article>
+          <article class="assurance-card"><span class="assurance-no">04 / MAINTENANCE</span><h3>小さく保守しやすい構成</h3><p>専用サーバーを必要としない単一HTML構成で、導入と修正の負担を抑えています。</p></article>
+        </div>
+      </div>
+    </section>
+
     <section class="demo" id="demo">
       <div class="wrap">
         <div class="section-head">
@@ -281,8 +325,20 @@
       </div>
     </section>
 
+    <section class="section-soft" id="work-fit">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">WORK FIT</p><h2>この実績を活かして対応できること。</h2><p>大規模開発だけでなく、既存業務の一部分を扱う小さなWebツールや、現在の画面への機能追加・修正にも対応します。</p></div>
+        <div class="fit-grid">
+          <article class="fit-card"><h3>小規模な業務Webツール</h3><p>手入力や表計算で管理している作業を整理し、ブラウザで使える入力・集計画面にします。</p></article>
+          <article class="fit-card"><h3>既存画面の修正・機能追加</h3><p>HTML・CSS・JavaScriptで作られた画面の不具合修正、入力項目や出力機能の追加に対応します。</p></article>
+          <article class="fit-card"><h3>納品後の保守・改善</h3><p>バックアップを取ったうえで変更し、修正内容と確認結果を分かりやすく報告します。</p></article>
+        </div>
+        <p class="fit-note">ご相談時に「現在の作業」「困っている点」「希望する期限」を共有いただければ、必要な機能と作業範囲を整理してご提案します。</p>
+      </div>
+    </section>
+
     <section class="closing">
-      <div class="wrap closing-inner"><div><h2>小規模業務ツールの改善・保守にも対応。</h2><p>既存の手作業を整理し、実際に使える小さな仕組みから形にします。</p></div><a class="btn primary" href="#demo">操作デモを確認する</a></div>
+      <div class="wrap closing-inner"><div><h2>まずは、困っている作業を一つから。</h2><p>要件を整理し、確認できる小さな単位で制作・修正を進めます。</p></div><a class="btn primary" href="#demo">操作デモを確認する</a></div>
     </section>
   </main>
 
